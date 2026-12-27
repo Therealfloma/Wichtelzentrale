@@ -1,4 +1,4 @@
-# Die geheime Wichtelagentur – Akte 26
+# Die geheime Wichtelagentur – Wichteljahr 2027
 
 Statische, eigenständige Familien-Webseite für GitHub Pages. Keine externen Skripte oder Dienste; Besucher benötigen kein Konto.
 
@@ -27,7 +27,8 @@ Lokaler QRCode-Encoder aus qrcode-terminal, Vendor QRCode von Kazuhiko Arase. Li
 
 1. Seite nach dem Hochladen über ihre GitHub-Pages-Adresse öffnen.
 2. Wichtelmeister wählen, Passwort festlegen (früherer Tresor wird auf derselben Adresse erkannt).
-3. Optional die separat gelieferte private Vorlagendatei im Familienbereich importieren. Sie gehört **nicht** auf GitHub.
+3. Familien und Wichtel flexibel anlegen. Die Geschichte ist nicht festgelegt. Eine bereits vorhandene private Vorlagendatei kann optional importiert werden, gehört aber **nicht** auf GitHub.
+   Im Wichtelmeisterbereich unter Startseite lassen sich Überschrift, Begrüßung und öffentliche Mitteilung frei bearbeiten.
 4. Eine erste verschlüsselte akten.js erzeugen und im Repository ersetzen. Erst dann können Familien ihre Fallakte über ihre persönlich übermittelten QR-Ausweise öffnen.
 5. Brief im Geschichtenbereich schreiben oder bearbeiten, den Empfängern zuweisen und auf „Zur Veröffentlichung freigegeben“ setzen. Kapitel werden nur am oder nach dem geplanten Datum exportiert. Private Druck-Briefe und Entwürfe werden nie veröffentlicht.
 6. Bei jeder gewünschten Veröffentlichung eine neue akten.js exportieren und im Repository ersetzen. Familien müssen danach ihre Fallakte neu laden. QR-Code und Schlüssel bleiben unverändert.

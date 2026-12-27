@@ -20,12 +20,14 @@ const secret=()=>b64(random(32));
 const importRaw=raw=>crypto.subtle.importKey("raw",unb64(raw),{name:"AES-GCM"},false,["encrypt","decrypt"]);
 async function makeToken(value){const raw=secret(),key=await importRaw(raw),p=await encrypt(key,value);return [raw,p.iv,p.data].join(".")}
 async function readToken(token){if(typeof token!=="string"||token.length>6000)throw Error("Ungültiger Brief.");const [raw,iv,data,...rest]=token.split(".");if(rest.length||unb64(raw).length!==32||unb64(iv).length!==12)throw Error("Ungültiger Brief.");return decrypt(await importRaw(raw),{iv,data})}
+const DEFAULT_HOME=Object.freeze({title:"Die geheime Wichtelagentur",intro:"Willkommen im Hauptquartier! Hier beginnt euer gemeinsames Wichteljahr 2027. Neue Geschichten, geheime Aufträge und kleine Überraschungen warten auf euch.",note:""});
+function publicHome(h){return {title:typeof h?.title==="string"&&h.title.trim()?h.title.slice(0,100):DEFAULT_HOME.title,intro:typeof h?.intro==="string"&&h.intro.trim()?h.intro.slice(0,800):DEFAULT_HOME.intro,note:typeof h?.note==="string"?h.note.slice(0,1500):""}}
 function normalizeVault(v){
  if(v?.schema!==1||!Array.isArray(v.members)||!v.members.every(m=>typeof m.id==="string"&&typeof m.name==="string"&&typeof m.alias==="string"&&typeof m.token==="string"))throw Error("Ungültige Sicherung.");
  const families=v.families??[],chapters=v.chapters??[],draw=v.draw??null;
  if(!Array.isArray(families)||!families.every(f=>typeof f.id==="string"&&typeof f.label==="string"&&typeof f.caseName==="string"&&typeof f.key==="string"&&unb64(f.key).length===32))throw Error("Ungültige Familienliste.");
  if(!Array.isArray(chapters)||!chapters.every(c=>typeof c.id==="string"&&typeof c.title==="string"&&Array.isArray(c.targets)&&typeof c.body==="string"&&typeof c.date==="string"))throw Error("Ungültige Geschichten.");
- return {...v,schema:1,members:v.members.map(m=>({...m,family:m.family??""})),retired:v.retired??[],families,chapters,draw,finalNote:v.finalNote??"",planImported:v.planImported??false};
+ return {...v,schema:1,members:v.members.map(m=>({...m,family:m.family??""})),retired:v.retired??[],families,chapters,draw,finalNote:v.finalNote??"",planImported:v.planImported??false,home:publicHome(v.home)};
 }
 function drawPairs(members){
  if(members.length<2)throw Error("Mindestens zwei Teilnehmer sind nötig.");
@@ -39,7 +41,7 @@ const released=(c,date)=>c.status==="ready"&&c.date<=date;
 function visibleChapter(c){return {id:c.id,date:c.date,title:c.title,sender:c.sender,body:c.body,clue:c.clue??"",answer:c.answer??""}}
 async function makePublication(v,date){
  const active=v.chapters.filter(c=>released(c,date));
- const out={version:1,public:active.filter(c=>c.targets.includes("public")).map(visibleChapter),families:{}};
+ const out={version:1,home:publicHome(v.home),public:active.filter(c=>c.targets.includes("public")).map(visibleChapter),families:{}};
  for(const f of v.families){const stories=active.filter(c=>c.targets.includes(f.id)).map(visibleChapter);
  out.families[f.id]=await encrypt(await importRaw(f.key),{v:1,id:f.id,caseName:f.caseName,chapters:stories});
  }
